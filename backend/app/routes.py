@@ -4,11 +4,13 @@ from .models import EnergyConsumptionData
 from .schemas import EnergyConsumptionDataSchema, EnergyEfficiencyResponse
 from .services import calculate_efficiency
 
-router = APIRouter(prefix="/energy", tags=["energy"])
+router = APIRouter(prefix="/api/energy", tags=["energy"])
 
 @router.post("/consumption", response_model=List[EnergyConsumptionDataSchema])
 async def record_consumption(data: List[EnergyConsumptionData]):
-    # In real scenario, persist to DB
+    # Persist to in-memory store
+    for record in data:
+        store.append(record)
     return data
 
 @router.get("/efficiency", response_model=List[EnergyEfficiencyResponse])
